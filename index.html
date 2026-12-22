@@ -18,6 +18,8 @@ nav{position:sticky;top:8px;z-index:2;display:flex;gap:4px;width:fit-content;mar
 .path{display:flex;font-size:11px}.path div{flex:1;border-top:4px solid #26336e;padding-top:6px}.path .done{border-color:#4ade80}.path .now{border-color:#ffd35a}.path .lost{border-color:#f87171}
 .res{display:flex;justify-content:space-between;margin-top:6px;font-size:13px}
 [hidden]{display:none!important}.conf{position:fixed;top:-20px;font-size:20px;animation:fall 3.5s linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.final{background:linear-gradient(160deg,#3a2c05,#0b1340 55%,#3a2c05);border:2px solid #ffd35a;border-radius:22px;padding:16px;box-shadow:0 0 28px #ffd35a55}.final h2{color:#ffd35a;margin-top:0}
+.cols{align-items:flex-start;gap:12px;padding:8px 12px}.cols .col{justify-content:flex-start}.head{background:linear-gradient(135deg,#1c2a78,#0b1340);border:1px solid #3a4aa0;border-radius:14px;padding:8px}.head b{display:block;font-size:17px}.gh{border-color:#ffd35a;color:#ffd35a}
 </style><meta property="og:title" content="Pes mobile UCL"><meta property="og:description" content="نتائج البطولة ومسارها لحظة بلحظة"><meta property="og:image" content="https://mwjrr.github.io/pes-ucl/cover.jpg"><meta property="og:url" content="https://mwjrr.github.io/pes-ucl/"></head><body>
 <header><img id="logo" src="" alt=""><h1>Pes mobile UCL</h1><small id="upd">جار التحميل…</small></header>
 <nav><button class="on" data-t="tree">مسار البطولة</button><button data-t="stats">الإحصائيات</button></nav>
@@ -46,10 +48,12 @@ function compute(){S={};const M=[];
 const RD=['ثمن النهائي','ربع النهائي','نصف النهائي','النهائي'];let open_='',crowned='',loaded=false;
 const box=(v,l)=>`<div class="box"><b dir="ltr">${v}</b>${l}</div>`;
 const strip=(title,list,fn)=>list.length?`<h2>${title}</h2><div class="scroll strip">${list.map(t=>`<div class="tie"><small>${esc(t.r)}</small>${fn(t)}</div>`).join('')}</div>`:'';
+function rounds(){return `<div class="scroll cols">${RD.map((n,r)=>{const list=T.filter(t=>t.r==n);
+ return `<div class="col"><div class="head ${r==3?'gh':''}"><b>${n}</b><small>${['8 مواجهات','4 مواجهات','مواجهتان','مواجهة الحسم'][r]}</small></div>${list.map(t=>r==3?`<div class="final"><h2>🏆</h2>${team(t,0)}<b style="color:#ffd35a">VS</b>${team(t,1)}${t.p?`<small>الترجيح: ${esc(t.p)}</small>`:''}${t.w?`<h2>البطل: ${esc(t.w)}</h2>`:''}</div>`:tie(t)).join('')}</div>`}).join('')}</div>`}
 function render(){const M=compute();
  $('#tree').innerHTML=strip('⏭ المباريات القادمة',T.filter(t=>t.a&&t.b&&!t.w),t=>`<div class="vs">${badge(t.a)}<b>VS</b>${badge(t.b)}</div>${esc(t.a)} × ${esc(t.b)}<br><small>${nextLeg(t)}</small>`)
  +strip('🔔 آخر النتائج',T.filter(t=>t.g[0]&&t.a&&t.b).reverse().slice(0,5),t=>{const i=t.g[2]?2:t.g[1]?1:0,g=t.g[i];return `<div class="vs">${badge(t.a)}<b dir="rtl">${g[0]} – ${g[1]}</b>${badge(t.b)}</div>${esc(t.a)} × ${esc(t.b)}<br><small>${['الذهاب','الإياب','🔥 الحاسمة'][i]}</small>`})
- +`<h2>🏆 مسار البطولة</h2><small>ذهاب | إياب | 🔥 حاسمة — المجموع</small><div class="scroll">${RD.map(r=>`<div class="col"><h2>${r}</h2>${T.filter(t=>t.r==r).map(tie).join('')}</div>`).join('')}</div>`;
+ +`<h2>🏆 مسار البطولة</h2><small>ذهاب | إياب | 🔥 حاسمة — المجموع</small>${rounds()}`;
  const P=Object.entries(S).filter(e=>e[1].p);
  const top=(title,fn,low)=>{const v=P.map(e=>fn(e[1])),best=low?Math.min(...v):Math.max(...v),who=P.filter(e=>fn(e[1])==best).map(e=>e[0]);
   return `<div class="box"><small>${title}</small><div class="vs">${who.slice(0,3).map(badge).join('')}</div>${who.map(esc).join('، ')}<br><b dir="ltr">${Number.isInteger(best)?best:best.toFixed(2)}</b></div>`};
