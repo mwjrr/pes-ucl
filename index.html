@@ -20,6 +20,10 @@ nav{position:sticky;top:8px;z-index:2;display:flex;gap:4px;width:fit-content;mar
 [hidden]{display:none!important}.conf{position:fixed;top:-20px;font-size:20px;animation:fall 3.5s linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .final{background:linear-gradient(160deg,#3a2c05,#0b1340 55%,#3a2c05);border:2px solid #ffd35a;border-radius:22px;padding:16px;box-shadow:0 0 28px #ffd35a55}.final h2{color:#ffd35a;margin-top:0}
 .cols{align-items:flex-start;gap:12px;padding:8px 12px}.cols .col{justify-content:flex-start}.head{background:linear-gradient(135deg,#1c2a78,#0b1340);border:1px solid #3a4aa0;border-radius:14px;padding:8px}.head b{display:block;font-size:17px}.gh{border-color:#ffd35a;color:#ffd35a}
+#stats{display:flex;flex-direction:column;gap:14px;padding:12px}#stats[hidden]{display:none}
+.st{background:#0b1340;border:1px solid #26336e;border-top:4px solid var(--c);border-radius:18px;padding:12px}.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}.sh h3{margin:0;font-size:19px;color:#fff;text-align:right}.sh>b{font-size:38px;color:var(--c)}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}.lg{width:58px;height:58px;padding:6px;border:0;border-radius:16px;background:#ffffff14;font-size:11px}.lg img{width:100%;height:100%;object-fit:contain}
+.rs{display:flex;justify-content:space-between;align-items:center;background:#0006;border-radius:14px;padding:8px;margin-top:8px}.rs b{display:block;font-size:26px}.rs small{font-size:12px}
 </style><meta property="og:title" content="Pes mobile UCL"><meta property="og:description" content="نتائج البطولة ومسارها لحظة بلحظة"><meta property="og:image" content="https://mwjrr.github.io/pes-ucl/cover.jpg"><meta property="og:url" content="https://mwjrr.github.io/pes-ucl/"></head><body>
 <header><img id="logo" src="" alt=""><h1>Pes mobile UCL</h1><small id="upd">جار التحميل…</small></header>
 <nav><button class="on" data-t="tree">مسار البطولة</button><button data-t="stats">الإحصائيات</button></nav>
@@ -55,11 +59,17 @@ function render(){const M=compute();
  +strip('🔔 آخر النتائج',T.filter(t=>t.g[0]&&t.a&&t.b).reverse().slice(0,5),t=>{const i=t.g[2]?2:t.g[1]?1:0,g=t.g[i];return `<div class="vs">${badge(t.a)}<b dir="rtl">${g[0]} – ${g[1]}</b>${badge(t.b)}</div>${esc(t.a)} × ${esc(t.b)}<br><small>${['الذهاب','الإياب','🔥 الحاسمة'][i]}</small>`})
  +`<h2>🏆 مسار البطولة</h2><small>ذهاب | إياب | 🔥 حاسمة — المجموع</small>${rounds()}`;
  const P=Object.entries(S).filter(e=>e[1].p);
- const top=(title,fn,low)=>{const v=P.map(e=>fn(e[1])),best=low?Math.min(...v):Math.max(...v),who=P.filter(e=>fn(e[1])==best).map(e=>e[0]);
-  return `<div class="box"><small>${title}</small><div class="vs">${who.slice(0,3).map(badge).join('')}</div>${who.map(esc).join('، ')}<br><b dir="ltr">${Number.isInteger(best)?best:best.toFixed(2)}</b></div>`};
- const big=M.slice().sort((x,y)=>Math.abs(y.g[0]-y.g[1])-Math.abs(x.g[0]-x.g[1])||(y.g[0]+y.g[1])-(x.g[0]+x.g[1]))[0];
- $('#stats').innerHTML=P.length?top('⚽ الأكثر تسجيلاً',s=>s.f)+top('🥅 الأكثر استقبالاً',s=>s.a)+top('✅ الأكثر فوزاً',s=>s.w)+top('🛡 أفضل دفاع (معدل)',s=>s.a/s.p,1)+top('📈 أفضل فارق أهداف',s=>s.f-s.a)
-  +`<div class="box"><small>💥 أكبر نتيجة</small><br><b>${esc(big.t.a)} ${big.g[0]} – ${big.g[1]} ${esc(big.t.b)}</b></div>`:'<p>لم تُلعب أي مباراة بعد</p>';
+ const logo=c=>`<button class="lg" data-c="${esc(c)}" aria-label="${esc(c)}">${(C[c]||'').startsWith('https://')?badge(c):esc(c)}</button>`;
+ const stat=(title,color,fn,low)=>{const v=P.map(e=>fn(e[1])),best=low?Math.min(...v):Math.max(...v);
+  return `<div class="st" style="--c:${color}"><div class="sh"><h3>${title}</h3><b dir="ltr">${Number.isInteger(best)?best:best.toFixed(2)}</b></div><div class="logos">${P.filter(e=>fn(e[1])==best).map(e=>logo(e[0])).join('')}</div></div>`};
+ const results=(title,color,list)=>{const d=x=>Math.abs(x.x-x.y);
+  list=list.filter(d).sort((p,q)=>d(q)-d(p)||(q.x+q.y)-(p.x+p.y));
+  const n=list.length?Math.max(3,list.filter(x=>d(x)==d(list[0])).length):0;
+  return `<div class="st" style="--c:${color}"><div class="sh"><h3>${title}</h3></div>${list.slice(0,n).map(x=>`<div class="rs">${logo(x.t.a)}<div><b>${x.x} – ${x.y}</b><small>${x.note}</small></div>${logo(x.t.b)}</div>`).join('')||'<small>لا توجد نتيجة بعد</small>'}</div>`};
+ const single=M.map(m=>({t:m.t,x:m.g[0],y:m.g[1],note:m.t.r+' • '+['الذهاب','الإياب','الحاسمة'][m.t.g.indexOf(m.g)]}));
+ const agg=T.filter(t=>t.a&&t.b&&t.g[0]&&t.g[1]).map(t=>({t,x:t.g[0][0]+t.g[1][0],y:t.g[0][1]+t.g[1][1],note:`ذهاب ${t.g[0][0]} – ${t.g[0][1]} • إياب ${t.g[1][0]} – ${t.g[1][1]}`}));
+ $('#stats').innerHTML=P.length?stat('⚽ الأكثر تسجيلاً','#4ade80',s=>s.f)+stat('🥅 الأكثر استقبالاً','#f87171',s=>s.a)+stat('✅ الأكثر فوزاً','#60a5fa',s=>s.w)+stat('🛡 أفضل دفاع (معدل)','#c084fc',s=>s.a/s.p,1)+stat('📈 أفضل فارق أهداف','#2dd4bf',s=>s.f-s.a)
+  +results('💥 أكبر نتيجة في مباراة','#fb923c',single)+results('🔥 أكبر نتيجة بالمجموع','#ffd35a',agg):'<p>لم تُلعب أي مباراة بعد</p>';
  if(open_)card(open_);
  const w=T[14]&&T[14].w;if(w&&w!==crowned){crowned=w;
   $('#champ').innerHTML=Array.from({length:30},(_,i)=>`<span class="conf" style="right:${i*37%100}%;animation-delay:${i%9*.4}s">${['🎉','✨','🏆','⭐'][i%4]}</span>`).join('')+`<div class="card gold big"><button class="x" data-x="champ">✕</button><h2>🏆 بطل البطولة</h2>${badge(w)}<h1>${esc(w)}</h1></div>`;$('#champ').hidden=false}
