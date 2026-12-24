@@ -76,8 +76,8 @@ nav{width:min(340px,92%);gap:0;padding:4px;background:#767e9e40;border:1px solid
 nav::before{content:"";position:absolute;top:4px;bottom:4px;right:4px;width:calc(50% - 4px);border-radius:30px;background:linear-gradient(180deg,#fff,#e4e9ff);box-shadow:0 3px 10px #0007,0 1px 1px #0004;transition:transform .5s cubic-bezier(.32,1.35,.5,1),width .2s}
 nav:has(button:last-child.on)::before{transform:translateX(-100%)}nav:has(button:active)::before{width:calc(50% + 4px)}
 nav button,nav .on{position:relative;flex:1;margin:0;padding:10px 4px;background:none;box-shadow:none;-webkit-tap-highlight-color:transparent;transition:color .3s,transform .2s}nav button:active{transform:scale(.95)}
-#tree:not([hidden]){animation:inR .45s cubic-bezier(.22,1,.36,1) backwards}#stats:not([hidden]){animation:inL .45s cubic-bezier(.22,1,.36,1) backwards}
-@keyframes inR{from{opacity:0;transform:translateX(60px) scale(.97)}}@keyframes inL{from{opacity:0;transform:translateX(-60px) scale(.97)}}
+#tree:not([hidden]),#stats:not([hidden]){animation:fadeUp .4s cubic-bezier(.22,1,.36,1) backwards}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+html,body{overflow-x:clip}
 body{overflow-x:clip}
 </style><meta property="og:title" content="Pes mobile UCL"><meta property="og:description" content="نتائج البطولة ومسارها لحظة بلحظة"><meta property="og:image" content="https://mwjrr.github.io/pes-ucl/cover.jpg"><meta property="og:url" content="https://mwjrr.github.io/pes-ucl/"></head><body>
 <header><img id="logo" src="" alt=""><h1>Pes mobile UCL</h1><small id="upd">جار التحميل…</small></header>
