@@ -79,6 +79,23 @@ nav button,nav .on{position:relative;flex:1;margin:0;padding:10px 4px;background
 #tree:not([hidden]),#stats:not([hidden]){animation:fadeUp .4s cubic-bezier(.22,1,.36,1) backwards}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
 html,body{overflow-x:clip}
 body{overflow-x:clip}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.chips button{background:#111a45;border:1px solid #2b3880;border-radius:30px;padding:8px 13px;font-size:13px;transition:.3s cubic-bezier(.32,1.4,.5,1)}.chips button.on{background:#fff;color:#0b1340;transform:scale(1.07);box-shadow:0 4px 16px #8fa2ff66}
+#stats .st:not(.sel){display:none}#stats .st.sel{animation:pop .45s cubic-bezier(.22,1,.36,1)}@keyframes pop{from{opacity:0;transform:scale(.95)}}
+.pod{display:flex;align-items:flex-end;gap:6px;padding-top:14px}.pl{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}.p0{order:2;flex:1.3}.p1{order:1}.p2{order:3}.pl .logos{margin:0 0 8px;gap:6px}.pl .lg{width:44px;height:44px;border-radius:50%;padding:6px}.p0 .lg{width:58px;height:58px;box-shadow:0 0 0 2px #ffd35a,0 0 18px #ffd35a88}
+.plinth{width:100%;border-radius:16px 16px 4px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:bottom;animation:rise .7s cubic-bezier(.22,1.2,.36,1) backwards}@keyframes rise{from{transform:scaleY(0)}}.plinth span{font-size:28px}.plinth b{font-size:30px;line-height:1.3}.plinth small{font-size:10px}
+.p0 .plinth{height:150px;background:linear-gradient(180deg,#ffd35a,#8a6708);color:#1b1300;animation-delay:.25s}.p0 .plinth b{font-size:42px}.p1 .plinth{height:115px;background:linear-gradient(180deg,#e6ecf7,#6b7690);color:#0b1020;animation-delay:.1s}.p2 .plinth{height:90px;background:linear-gradient(180deg,#e7a46a,#7a451c);color:#1d0d00}
+.br.arena{position:relative;margin:8px 4px;padding:10px 2px 14px;border-radius:28px;border:1px solid #ffffff1f;overflow:hidden;background:radial-gradient(circle at 0 0,#3550d855,transparent 35%),radial-gradient(circle at 100% 0,#3550d855,transparent 35%),radial-gradient(circle at 0 100%,#3550d855,transparent 35%),radial-gradient(circle at 100% 100%,#3550d855,transparent 35%),radial-gradient(circle at 50% 50%,transparent 118px,#ffffff14 119px 121px,transparent 122px),linear-gradient(#0a1246,#050924 50%,#0a1246)}
+.prog{display:flex;align-items:center;gap:8px;margin:0 12px 6px;font-size:12px;color:#c3cbee}.prog i{flex:1;height:7px;border-radius:7px;background:#ffffff1a;overflow:hidden}.prog u{display:block;height:100%;background:linear-gradient(270deg,#8a6708,#ffd35a);border-radius:7px}
+.lab{display:flex;justify-content:center;align-items:center;gap:6px;margin:6px 0;font-size:12px}.lab::before,.lab::after{content:"";flex:1;height:1px;margin:0 8px;background:linear-gradient(90deg,transparent,#8fa2ff66,transparent)}.lab em{font-style:normal;font-size:10px;background:#ffffff1a;border-radius:10px;padding:0 7px;color:#ffd35a}
+.arena .nd{gap:1px;padding:5px 2px;border-radius:18px;border:1px solid #ffffff26;background:linear-gradient(180deg,#ffffff1f,#ffffff08);box-shadow:0 6px 14px #0007}.arena .nd.live{border-color:#4ade80;animation:live 1.8s ease-in-out infinite}@keyframes live{50%{box-shadow:0 0 16px #4ade80aa}}
+.arena .te{position:relative;width:37px}.arena .te img,.arena .te>i:not(.tbd){width:35px;height:35px;padding:4px;border-radius:50%;background:radial-gradient(circle,#ffffff2e,#ffffff0a);border:2px solid #ffffff2b;box-sizing:border-box;line-height:24px}
+.arena .ok img{border-color:#ffd35a;box-shadow:0 0 12px #ffd35a99}.arena .ok::after{content:"✓";position:absolute;top:-4px;right:-1px;width:13px;height:13px;line-height:13px;border-radius:50%;background:#ffd35a;color:#1b1300;font-size:9px}
+.arena .te b{margin-top:2px;min-width:22px;border-radius:8px;background:#000a;font-size:12px;line-height:17px}.arena .ok b{background:#ffd35a;color:#1b1300}
+.arena .ln s,.arena .ln u,.arena .stem{border-color:#ffffff26}.arena .ln .lit,.arena .stem.lit{border-color:#ffd35a;filter:drop-shadow(0 0 4px #ffd35a)}
+.arena .fin{position:relative;margin:2px 34px;padding:8px 6px 10px;border-radius:26px;border:2px solid #ffd35a;background:linear-gradient(160deg,#6b500855,#0b1340 50%,#6b500855);box-shadow:0 0 34px #ffd35a55}.arena .fin h2{margin:0;font-size:18px;color:#ffd35a}
+.cup{position:relative;height:66px;display:flex;justify-content:center;align-items:center}.cup span{position:relative;font-size:46px;filter:drop-shadow(0 0 12px #ffd35a)}.cup s{position:absolute;width:96px;height:96px;border-radius:50%;background:repeating-conic-gradient(#ffd35a33 0 12deg,transparent 12deg 30deg);-webkit-mask-image:radial-gradient(#000 25%,transparent 70%);mask-image:radial-gradient(#000 25%,transparent 70%);animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.arena .fin .nd.big{background:none;border:0;box-shadow:none;animation:none;gap:34px}.arena .big .te{width:62px}.arena .big .te img{width:58px;height:58px;padding:8px}.champname{font-size:18px;color:#ffd35a}
+.first .tier{animation:fadeUp .6s ease backwards}.first .tier:nth-of-type(n+4){animation-delay:.2s}.first .fin{animation:pop .7s .35s ease backwards}
 </style><meta property="og:title" content="Pes mobile UCL"><meta property="og:description" content="نتائج البطولة ومسارها لحظة بلحظة"><meta property="og:image" content="https://mwjrr.github.io/pes-ucl/cover.jpg"><meta property="og:url" content="https://mwjrr.github.io/pes-ucl/"></head><body>
 <header><img id="logo" src="" alt=""><h1>Pes mobile UCL</h1><small id="upd">جار التحميل…</small></header>
 <nav><button class="on" data-t="tree">مسار البطولة</button><button data-t="stats">الإحصائيات</button></nav>
@@ -114,22 +131,27 @@ const node=(i,cls='')=>{const t=T[i];return `<div class="nd ${cls} ${t.a&&t.b&&!
 const line=(kids,flip)=>`<div class="ln ${flip?'fl':''}" style="--n:${kids.length/2}">${kids.map((k,i)=>i%2?'':`<div><s class="a ${T[k].w?'lit':''}"></s><s class="z ${T[kids[i+1]].w?'lit':''}"></s><u class="${T[k].w||T[kids[i+1]].w?'lit':''}"></u></div>`).join('')}</div>`;
 const tier=ids=>`<div class="tier" style="--n:${ids.length}">${ids.map(i=>node(i)).join('')}</div>`;
 const stem=i=>`<div class="stem ${T[i].w?'lit':''}"></div>`;
-function rounds(){const fin=T[14];return `<div class="br"><small>ثمن النهائي</small>${tier([0,1,2,3])}${line([0,1,2,3])}${tier([8,9])}${line([8,9])}${tier([12])}${stem(12)}
- <div class="fin"><h2>🏆 النهائي</h2>${node(14,'big')}${fin.w?`<b>البطل: ${esc(fin.w)}</b>`:''}</div>
- ${stem(13)}${tier([13])}${line([10,11],1)}${tier([10,11])}${line([4,5,6,7],1)}${tier([4,5,6,7])}<small>ثمن النهائي</small></div>`}
+let drawn=false;
+function rounds(){const fin=T[14],first=!drawn;drawn=true;const done=T.filter(t=>t.w).length;
+ const lab=(n,ids)=>`<div class="lab"><span>${n}</span><em dir="ltr">${ids.filter(i=>T[i].w).length}/${ids.length}</em></div>`;
+ return `<div class="br arena ${first?'first':''}"><div class="prog"><span>تقدم البطولة</span><b dir="ltr">${done}/15</b><i><u style="width:${done/15*100}%"></u></i></div>
+ ${lab('ثمن النهائي',[0,1,2,3])}${tier([0,1,2,3])}${line([0,1,2,3])}${lab('ربع النهائي',[8,9])}${tier([8,9])}${line([8,9])}${lab('نصف النهائي',[12])}${tier([12])}${stem(12)}
+ <div class="fin ${fin.w?'won':''}"><div class="cup"><s></s><span>🏆</span></div><h2>النهائي</h2>${node(14,'big')}${fin.w?`<div class="champname">البطل: ${esc(fin.w)}</div>`:''}</div>
+ ${stem(13)}${tier([13])}${lab('نصف النهائي',[13])}${line([10,11],1)}${tier([10,11])}${lab('ربع النهائي',[10,11])}${line([4,5,6,7],1)}${tier([4,5,6,7])}${lab('ثمن النهائي',[4,5,6,7])}</div>`}
 function ticker(title,color,list,mid,flip){if(!list.length)return '';
  let a=list.slice();while(a.length<6)a=a.concat(list);
  const chips=a.map(t=>`<div class="chip">${cb(t.a)}<span>${mid(t)}</span>${cb(t.b)}</div>`).join(''),d=a.length*3;
  return `<div class="tk" style="--c:${color}"><div class="tl"><i></i>${title}</div><div class="tv"><div class="tr ${flip?'rv':''}" style="animation-duration:${d}s;animation-delay:-${(Date.now()/1000)%d}s">${chips}${chips}</div></div></div>`}
+let sk=0;function pick(){document.querySelectorAll('#stats .st').forEach((x,i)=>x.classList.toggle('sel',i==sk));document.querySelectorAll('.chips button').forEach((x,i)=>x.classList.toggle('on',i==sk))}
 function render(){const M=compute();
  $('#tree').innerHTML=ticker('القادمة','#4ade80',T.filter(t=>t.a&&t.b&&!t.w),t=>`<b class="vv">VS</b><small>${nextLeg(t).replace('🔥 ','')}</small>`)
  +ticker('النتائج','#ffd35a',T.filter(t=>t.g[0]&&t.a&&t.b).reverse().slice(0,8),t=>{const i=t.g[2]?2:t.g[1]?1:0,g=t.g[i];return `<b>${g[0]} – ${g[1]}</b><small>${['ذهاب','إياب','حاسمة'][i]}</small>`},1)
- +`<h2>🏆 مسار البطولة</h2>${rounds()}`;
+ +`${rounds()}`;
  const P=Object.entries(S).filter(e=>e[1].p);
  const logo=c=>`<button class="lg" data-c="${esc(c)}" aria-label="${esc(c)}">${(C[c]||'').startsWith('https://')?badge(c):esc(c)}</button>`;
  const stat=(title,color,fn,low,unit)=>{const fmt=v=>Number.isInteger(v)?v:v.toFixed(2);
   const lv=[...new Set(P.map(e=>fn(e[1])))].sort((x,y)=>low?x-y:y-x).slice(0,3),max=Math.max(...P.map(e=>Math.abs(fn(e[1]))),1);
-  return `<div class="st" style="--c:${color}"><div class="sth"><h3>${title}</h3><small>${unit}</small></div>${lv.map((v,i)=>`<div class="lv l${i}"><span class="md">${['🥇','🥈','🥉'][i]}</span><div class="mid"><div class="logos">${P.filter(e=>fn(e[1])==v).map(e=>logo(e[0])).join('')}</div><i><u style="width:${Math.max(6,Math.abs(v)/max*100)}%"></u></i></div><b dir="ltr">${fmt(v)}</b></div>`).join('')}</div>`};
+  return `<div class="st" style="--c:${color}"><div class="sth"><h3>${title}</h3><small>${unit}</small></div><div class="pod">${lv.map((v,i)=>{const who=P.filter(e=>fn(e[1])==v);return `<div class="pl p${i}"><div class="logos">${who.map(e=>logo(e[0])).join('')}</div><div class="plinth"><span>${['🥇','🥈','🥉'][i]}</span><b dir="ltr">${fmt(v)}</b><small>${who.length>1?who.length+' أندية':''}</small></div></div>`}).join('')}</div></div>`};
  const results=(title,color,list)=>{const d=x=>Math.abs(x.x-x.y);
   list=list.filter(d).sort((p,q)=>d(q)-d(p)||(q.x+q.y)-(p.x+p.y));
   const n=list.length?Math.max(3,list.filter(x=>d(x)==d(list[0])).length):0;
@@ -139,8 +161,8 @@ function render(){const M=compute();
   ${agg?`<div class="legsx">${x.note.split(' • ').map(p=>`<span>${p}</span>`).join('')}</div>`:''}</div>`}).join('')||'<small>لا توجد نتيجة بعد</small>'}</div>`};
  const single=M.map(m=>({t:m.t,x:m.g[0],y:m.g[1],note:m.t.r+' • '+['الذهاب','الإياب','الحاسمة'][m.t.g.indexOf(m.g)]}));
  const agg=T.filter(t=>t.a&&t.b&&t.g[0]&&t.g[1]).map(t=>({t,x:t.g[0][0]+t.g[1][0],y:t.g[0][1]+t.g[1][1],note:`ذهاب ${t.g[0][0]} – ${t.g[0][1]} • إياب ${t.g[1][0]} – ${t.g[1][1]}`}));
- $('#stats').innerHTML=P.length?`<div class="sum">${[[M.length,'مباراة'],[M.reduce((n,m)=>n+m.g[0]+m.g[1],0),'هدف'],[(M.reduce((n,m)=>n+m.g[0]+m.g[1],0)/(M.length||1)).toFixed(1),'هدف لكل مباراة']].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`+stat('⚽ الأكثر تسجيلا','#4ade80',s=>s.f,0,'هدف مسجل')+stat('🥅 الأكثر استقبالا','#f87171',s=>s.a,0,'هدف مستقبل')+stat('✅ الأكثر فوزا','#60a5fa',s=>s.w,0,'انتصار')+stat('🛡 أفضل دفاع (معدل)','#c084fc',s=>s.a/s.p,1,'هدف مستقبل في المباراة، الأقل أفضل')+stat('📈 أفضل فارق أهداف','#2dd4bf',s=>s.f-s.a,0,'فارق الأهداف')
-  +results('💥 أكبر نتيجة في مباراة','#fb923c',single)+results('🔥 أكبر نتيجة بالمجموع','#ffd35a',agg):'<p>لم تلعب أي مباراة بعد</p>';
+ $('#stats').innerHTML=P.length?`<div class="sum">${[[M.length,'مباراة'],[M.reduce((n,m)=>n+m.g[0]+m.g[1],0),'هدف'],[(M.reduce((n,m)=>n+m.g[0]+m.g[1],0)/(M.length||1)).toFixed(1),'هدف لكل مباراة']].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`+`<div class="chips">${['⚽ الهجوم','🥅 الاستقبال','✅ الانتصارات','🛡 الدفاع','📈 الفارق','💥 أكبر مباراة','🔥 أكبر مجموع'].map((t,i)=>`<button data-k="${i}">${t}</button>`).join('')}</div>`+stat('⚽ الأكثر تسجيلا','#4ade80',s=>s.f,0,'هدف مسجل')+stat('🥅 الأكثر استقبالا','#f87171',s=>s.a,0,'هدف مستقبل')+stat('✅ الأكثر فوزا','#60a5fa',s=>s.w,0,'انتصار')+stat('🛡 أفضل دفاع (معدل)','#c084fc',s=>s.a/s.p,1,'هدف مستقبل في المباراة، الأقل أفضل')+stat('📈 أفضل فارق أهداف','#2dd4bf',s=>s.f-s.a,0,'فارق الأهداف')
+  +results('💥 أكبر نتيجة في مباراة','#fb923c',single)+results('🔥 أكبر نتيجة بالمجموع','#ffd35a',agg):'<p>لم تلعب أي مباراة بعد</p>';pick();
  if(open_)card(open_);
  const w=T[14]&&T[14].w;if(w&&w!==crowned){crowned=w;
   $('#champ').innerHTML=Array.from({length:30},(_,i)=>`<span class="conf" style="right:${i*37%100}%;animation-delay:${i%9*.4}s">${['🎉','✨','🏆','⭐'][i%4]}</span>`).join('')+`<div class="card gold big"><button class="x" data-x="champ">✕</button><h2>🏆 بطل البطولة</h2>${badge(w)}<h1>${esc(w)}</h1></div>`;$('#champ').hidden=false}
@@ -168,7 +190,7 @@ function card(c){const fresh=$('#card').hidden||shown!==c;open_=shown=c;
  $('#card').hidden=false;if(fresh)$('#card').scrollTop=0}
 document.addEventListener('click',e=>{if(e.target.id=='card'){$('#card').hidden=true;open_=''}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.x){$('#'+b.dataset.x).hidden=true;if(b.dataset.x=='card')open_=''}else if(b.dataset.c)card(b.dataset.c);
+ if(b.dataset.x){$('#'+b.dataset.x).hidden=true;if(b.dataset.x=='card')open_=''}else if(b.dataset.k){sk=+b.dataset.k;pick()}else if(b.dataset.c)card(b.dataset.c);
  else if(b.dataset.t){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));$('#tree').hidden=b.dataset.t!='tree';$('#stats').hidden=b.dataset.t!='stats'}});
 function refresh(){Promise.all([load('النتائج','headers=1'),load('الأندية','headers=1&range=A1:B18'),load('الأندية','headers=0&range=B19:B19')]).then(([r,c,u])=>{
  C={};c.forEach((x,i)=>{const k=val(x[0]),v=String(val(x[1])).trim();if(i==0){if(v.startsWith('https://'))$('#logo').src=v}else if(k)C[k]=v});
